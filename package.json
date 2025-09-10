@@ -4,26 +4,30 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build:wc": "esbuild app/web-component.tsx --bundle --outfile=public/dog-image-slider.js --jsx=automatic",
+    "build": "npm run build:wc && next build",
     "start": "next start",
     "lint": "next lint",
-    "export": "next build"
+    "export": "npm run build",
+    "serve": "serve out --cors"
   },
   "dependencies": {
-    "next": "15.2.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "serve": "^14.2.5"
+    "next": "15.2.3",
+    "serve": "^14.2.3",
+    "@r2wc/react-to-web-component": "2.0.4"
   },
   "engines": {
-    "node": ">=22.14.0"
-  },
+		"node": ">=22.14.0"
+	},
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
+    "typescript": "^5",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@tailwindcss/postcss": "^4",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "esbuild": "^0.21.4"
   }
 }
