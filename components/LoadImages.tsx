@@ -1,13 +1,13 @@
 "use client";
 import Image from "next/image";
-import { use, useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useState, useEffect } from "react";
 
-const LoadImages = ({ dogs }) => {
-  const searchParams = useSearchParams();
-  const limit = searchParams.get("limit") || "1";
-  const page = searchParams.get("page") || 5;
-  const [dogData, setData] = useState(null);
+interface DogData {
+  message: string[];
+}
+
+const LoadImages = ({ limit, page }: { limit: number, page: number }) => {
+  const [dogData, setData] = useState<DogData | null>(null);
 
   useEffect(() => {
     async function fetchData() {
@@ -18,7 +18,7 @@ const LoadImages = ({ dogs }) => {
       setData(result);
     }
     fetchData();
-  }, [limit, page]); // Refetch when `value` changes
+  }, [limit, page]); // Refetch when `limit` or `page` changes
 
   console.log(dogData, "dogData");
 

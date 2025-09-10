@@ -1,34 +1,23 @@
 'use client';
 // components/Slider.tsx
-import { use, useState } from "react";
-import { useRouter,useSearchParams  } from "next/navigation";
+import { useState } from "react";
+import React from "react";
 
-const Slider = ({name}) => {
-  // State to hold the slider value
-  const [value, setValue] = useState<number>(1);
-  const searchParams = useSearchParams();
-  const router = useRouter();
+const Slider = ({ name, value, onValueChange }: { name: string, value: number, onValueChange: (value: number) => void }) => {
 
   // Handle the change event
-  const handleChange = (e) => {
-    const newValue = e.target.value;
-    setValue(newValue);
-
-    // Clone existing parameters
-    const params = new URLSearchParams(searchParams.toString());
-    params.set(name, newValue); // Update or add the new value
-
-    // Push the updated URL without losing other parameters
-    router.push(`?${params.toString()}`, { scroll: false });
-};
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = parseInt(e.target.value, 10);
+    onValueChange(newValue);
+  };
 
   return (
     <div className="slider-container">
-      <label htmlFor="slider" className="slider-label">
+      <label htmlFor={`slider-${name}`} className="slider-label">
         Slide from 1 to 10 to adjust the {name} parameter
       </label>
       <input
-        id="slider"
+        id={`slider-${name}`}
         type="range"
         min="1"
         max="10"
