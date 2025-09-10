@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "preinstall": "nvm install >=22.14.0",
+		"prestart": "nvm use >=22.14.0",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
@@ -13,6 +15,9 @@
     "react-dom": "^19.0.0",
     "next": "15.2.3"
   },
+  "engines": {
+		"node": ">=22.14.0"
+	},
   "devDependencies": {
     "typescript": "^5",
     "@types/node": "^20",
